@@ -3,6 +3,8 @@
 Realtime webcam hand tracking for a browser-based physics and creative playground.
 Processing runs client-side: no backend, and the app does not upload your video.
 
+**[Try Hand Studio](https://deep0ctave.github.io/hand-studio/)**
+
 - **Tracking:** [MediaPipe HandLandmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) (WASM + WebGL), 2 hands, 21 landmarks each
 - **Physics:** [Rapier](https://rapier.rs) (WASM), with sampled kinematic colliders along the fingers and palm
 - **Rendering:** [Three.js](https://threejs.org), with a stylized low-poly hand overlay
@@ -80,19 +82,16 @@ src/
 
 ## Deploy to GitHub Pages
 
-The included workflow ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) can build and publish
-the app manually. It does not deploy on push. Before using it, check your repository visibility and GitHub
-plan: GitHub Pages from a private repository requires an eligible plan, and a published Pages site may be
-public even when its source repository is private. To deploy deliberately, go to **Settings → Pages →
-Source: GitHub Actions**, then run the workflow from the **Actions** tab. Camera access requires `https://`
-or `localhost`.
+The included workflow ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) builds and publishes
+on pushes to `main` or when run manually. Configure **Settings → Pages → Source: GitHub Actions**.
+Camera access requires `https://` or `localhost`.
 
 ## Notes
 
 - The hand-tracking WASM runtime and model are fetched at runtime from jsDelivr and Google Storage.
 - Possible next step: a "high-fidelity" mode that streams frames to a local
-  [WiLoR](https://github.com/rolpotamias/WiLoR) backend and renders a true MANO hand mesh. That needs a GPU
-  and the MANO model files (non-commercial license), so it isn't part of the static demo.
+  [WiLoR](https://github.com/rolpotamias/WiLoR) backend and renders a MANO hand mesh. It would add an
+  inference backend and separately licensed model files, so it isn't part of the static demo.
 
 ## Credits
 
