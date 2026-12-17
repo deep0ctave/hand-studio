@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Studio — webcam hands in a physics playground</title>
+    <meta name="description" content="Realtime in-browser hand tracking (MediaPipe) that pushes, pinches and throws 3D physics boxes. No backend." />
+  </head>
+  <body>
+    <div id="stage" style="--aspect: 1.7778">
+      <video id="cam" playsinline muted></video>
+
+      <div id="hud">
+        <div id="status">loading…</div>
+        <div id="modes" aria-label="Playground">
+          <button class="btn mode active" data-mode="boxes" aria-pressed="true">Boxes</button>
+          <button class="btn mode" data-mode="clay" aria-pressed="false">Clay</button>
+          <button class="btn mode" data-mode="pottery" aria-pressed="false">Pottery</button>
+          <button class="btn mode" data-mode="fluid" aria-pressed="false">Fluid</button>
+        </div>
+        <div id="toolbar">
+          <button id="spawn" class="btn" data-action="spawn">+ Box <kbd>S</kbd></button>
+          <button class="btn" data-action="reset">Reset <kbd>R</kbd></button>
+          <button class="btn" data-action="calibrate">Calibrate depth <kbd>C</kbd></button>
+          <button class="btn" data-action="video">Video on/off <kbd>V</kbd></button>
+        </div>
+        <div id="hint">
+          Push boxes · Pinch thumb to any finger to grab · Pinch buttons to switch activities
+        </div>
+      </div>
+
+      <div id="overlay">
+        <h1>Hand Studio</h1>
+        <p>
+          Your webcam is processed <b>entirely in your browser</b> — no video leaves your machine.
+          Hand tracking by MediaPipe, physics by Rapier, rendering by Three.js.
+        </p>
+        <div class="row">
+          <button id="start" class="primary" disabled>Start camera</button>
+          <button id="mouse" disabled>Try with mouse</button>
+        </div>
+        <p id="msg" class="muted">Loading physics…</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
